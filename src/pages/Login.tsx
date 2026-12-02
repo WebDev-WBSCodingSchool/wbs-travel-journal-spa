@@ -10,12 +10,12 @@ type LoginFormState = {
 const Login = () => {
   const [{ email, password }, setForm] = useState<LoginFormState>({
     email: '',
-    password: '',
+    password: ''
   });
   const [loading, setLoading] = useState(false);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) =>
-    setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+    setForm(prev => ({ ...prev, [e.target.name]: e.target.value }));
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
