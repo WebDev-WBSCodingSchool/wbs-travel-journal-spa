@@ -1,58 +1,71 @@
 # WBS Travel Journal SPA
 
-Starter code for authentication/authorization module at WBS Coding School
+Starter code for the authentication and authorization module at WBS Coding School. A React single-page app, written in TypeScript, that lists, creates, updates and deletes travel posts through the [Travel Journal API](https://github.com/WebDev-WBSCodingSchool/wbs-travel-journal-api).
+
+The JavaScript version of this starter is tagged `javascript-final`.
 
 ## Setup
 
-Make sure to have the [Travel Journal API](https://github.com/WebDev-WBSCodingSchool/wbs-travel-journal-api) setup and running before you start.
+Set up the [Travel Journal API](https://github.com/WebDev-WBSCodingSchool/wbs-travel-journal-api) first and keep it running on port `8000`.
 
-- Fork repo
-- Clone into your computer
-- `cd` into working directory
+- Fork the repo and clone your fork
+- `cd` into the working directory
+- Use the latest LTS of Node.js
 - `npm i` to install dependencies
-- create a `.env.development.local`:
-  - `VITE_APP_TRAVEL_JOURNAL_API_URL` set to `http://localhost:8000` assuming your backend API is running on port 8000
-- The server defaults to port `5173`, although you can override this in the script sections in `package.json`
+- Optional: create a `.env.development.local` file with `VITE_APP_TRAVEL_JOURNAL_API_URL` if your API does not run on the default `http://localhost:8000`
+
+The development server runs on `http://localhost:5173`.
+
+The `allowScripts` field in `package.json` lists the dependencies whose install scripts have been reviewed. During `npm i`, npm prints a notice for any package with install scripts that is not in that list. The only entry, `fsevents`, is an optional macOS dependency of Vite.
 
 ## Commands
 
-- `npm run dev`: Starts development server, pulling environment variables from `.env.development.local` file
-- `npm run build`: Build app with environment set to `.env.production.local`
-- `npm run preview`: Production server from build
+- `npm run dev`: starts the development server with the variables from `.env.development.local`
+- `npm run lint`: checks the code with [oxlint](https://oxc.rs/docs/guide/usage/linter)
+- `npm run build`: type-checks the code with `tsc -b` and builds the app into `dist` with the variables from `.env.production.local`
+- `npm run preview`: serves the build from `dist`
 
 ## Usage
 
-- The application has its entry point at `src/main.tsx`
-- `App.tsx` returns a `BrowserRouter`:
-  - All the navigation is nested under a `RootLayout`. This is important because we'll implement some React Contexts
-- The code is organised as follows:
-  - There's a path resolution alias `@/` => `.src/` to avoid relative paths in imports. This is setup in `vite.config.js` to inform Vite, and `jsconfig.json` to inform the TS compiler in the editor.
-    - e.g:
-    ```javascript
-    // src/pages/Diary.tsx
-    import { getPosts } from '@/data';
-    // instead of
-    import { getPosts } from '../data';
-    ```
-  - For organisation sake, components are grouped in directories, and imported and re-exported from an `index.ts` file:
-    ```javascript
-    // src/pages/Diary.tsx
-    // This allows us to do this
-    import { PostCard, PostsSkeleton } from '@/components';
-    // instead of this
-    import PostCard from '@/components/PostCard';
-    import PostsSkeleton from '@/components/PostsSkeleton';
-    // Ain't nobody got time for that
-    ```
-  - `pages`: React components that are directly mapped to a route.
-  - `components`: React components used in pages
-  - `layouts`: React components that are used as layouts in routes and render `Outlet`
-  - `data`: Functions that request data to external APIs
-  - `TailwindCSS` and `DaisyUI` are configured for styles <3
+The app starts in `src/main.tsx`. `src/App.tsx` returns a `BrowserRouter` from React Router, and every route is nested under `RootLayout`, which renders the navigation bar and the toast container around an `Outlet`.
+
+The path alias `@/` points to `src/`, so imports do not need long relative paths. It is set in `vite.config.ts` for Vite and in `tsconfig.app.json` for TypeScript:
+
+```ts
+// src/pages/Home.tsx
+import { getPosts } from '@/data';
+// instead of
+import { getPosts } from '../data';
+```
+
+Each folder re-exports its modules from an `index.ts` file:
+
+```ts
+// This
+import { PostCard, PostsSkeleton } from '@/components';
+// instead of this
+import PostCard from '@/components/Posts/PostCard';
+import PostsSkeleton from '@/components/UI/PostsSkeleton';
+```
+
+```bash
+src
+├── App.tsx           # Routes
+├── components        # Components used by pages (Posts, UI)
+├── config            # Validates the environment variables with Zod
+├── data              # Functions that call the API
+├── index.css         # Tailwind CSS and daisyUI
+├── layouts           # Layout routes that render an Outlet
+├── main.tsx          # Entry point
+├── pages             # Components mapped to a route
+└── types             # Shared TypeScript types
+```
+
+The login and register pages are forms without logic yet: you connect them to the API in the authentication exercises.
 
 ## Setup checklist
 
-- Run the development server
-- Read through each of the files to get an overview of the app
-- Visit each of the pages in the browser
-- Use the UI to create, update, and delete a post
+- Run the API and the development server
+- Read through each file to get an overview of the app
+- Visit each page in the browser
+- Use the UI to create, update and delete a post

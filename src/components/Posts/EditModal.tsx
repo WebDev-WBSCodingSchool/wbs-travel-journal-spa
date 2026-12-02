@@ -71,7 +71,7 @@ const EditModal = ({ editModalRef, _id, content, image, title, author, setPost }
             <label className='form-control grow'>
               <div className='label-text'>Author</div>
               <input
-                name='author'
+                name='newAuthor'
                 value={newAuthor}
                 onChange={handleChange}
                 placeholder='Your name...'
