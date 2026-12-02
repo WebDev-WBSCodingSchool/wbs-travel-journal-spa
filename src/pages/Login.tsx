@@ -2,23 +2,32 @@ import { useState } from 'react';
 import { Link } from 'react-router';
 import { toast } from 'react-toastify';
 
+type LoginFormState = {
+  email: string;
+  password: string;
+};
+
 const Login = () => {
-  const [{ email, password }, setForm] = useState({
+  const [{ email, password }, setForm] = useState<LoginFormState>({
     email: '',
-    password: ''
+    password: '',
   });
   const [loading, setLoading] = useState(false);
 
-  const handleChange = e => setForm(prev => ({ ...prev, [e.target.name]: e.target.value }));
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) =>
+    setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
 
-  const handleSubmit = async e => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
     try {
-      e.preventDefault();
       if (!email || !password) throw new Error('All fields are required');
       setLoading(true);
       console.log(email, password);
-    } catch (error) {
-      toast.error(error.message);
+      // TODO: Add login logic
+      toast.success('Login attempted (not implemented)');
+    } catch (error: unknown) {
+      const message = (error as { message: string }).message;
+      toast.error(message);
     } finally {
       setLoading(false);
     }

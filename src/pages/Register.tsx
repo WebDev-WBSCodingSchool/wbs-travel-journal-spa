@@ -2,19 +2,28 @@ import { useState } from 'react';
 import { Link } from 'react-router';
 import { toast } from 'react-toastify';
 
+type RegisterFormState = {
+  firstName: string;
+  lastName: string;
+  email: string;
+  password: string;
+  confirmPassword: string;
+};
+
 const Register = () => {
-  const [{ firstName, lastName, email, password, confirmPassword }, setForm] = useState({
+  const [{ firstName, lastName, email, password, confirmPassword }, setForm] = useState<RegisterFormState>({
     firstName: '',
     lastName: '',
     email: '',
     password: '',
-    confirmPassword: ''
+    confirmPassword: '',
   });
   const [loading, setLoading] = useState(false);
 
-  const handleChange = e => setForm(prev => ({ ...prev, [e.target.name]: e.target.value }));
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) =>
+    setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
 
-  const handleSubmit = async e => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     try {
       e.preventDefault();
       if (!firstName || !lastName || !email || !password || !confirmPassword)
@@ -22,8 +31,11 @@ const Register = () => {
       if (password !== confirmPassword) throw new Error('Passwords do not match');
       setLoading(true);
       console.log(firstName, lastName, email, password, confirmPassword);
-    } catch (error) {
-      toast.error(error.message);
+      // TODO: Implement registration logic
+      toast.success('Registration attempted (not implemented)');
+    } catch (error: unknown) {
+      const message = (error as { message: string }).message;
+      toast.error(message);
     } finally {
       setLoading(false);
     }
