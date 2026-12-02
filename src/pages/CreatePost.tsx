@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { toast } from 'react-toastify';
+import type { PostInput, DbPost } from '@/types';
 import { createPost } from '@/data';
 
 const CreatePost = () => {
   const navigate = useNavigate();
-  const [{ title, author, image, content }, setForm] = useState({
+  const [{ title, author, image, content }, setForm] = useState<PostInput>({
     title: '',
     author: '',
     image: '',
@@ -13,18 +14,27 @@ const CreatePost = () => {
   });
   const [loading, setLoading] = useState(false);
 
-  const handleChange = e => setForm(prev => ({ ...prev, [e.target.name]: e.target.value }));
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+    setForm(prev => ({ ...prev, [e.target.name]: e.target.value }));
 
-  const handleSubmit = async e => {
+  const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     try {
       e.preventDefault();
-      if (!title || !author || !image || !content) throw new Error('All fields are required');
+      if (!title || !author || !image || !content) {
+        throw new Error('All fields are required');
+      }
       setLoading(true);
-      const newPost = await createPost({ title, author, image, content });
+      const newPost: DbPost = await createPost({
+        title,
+        author,
+        image,
+        content
+      });
       setForm({ title: '', author: '', image: '', content: '' });
       navigate(`/post/${newPost._id}`);
-    } catch (error) {
-      toast.error(error.message);
+    } catch (error: unknown) {
+      const message = (error as { message: string }).message;
+      toast.error(message);
     } finally {
       setLoading(false);
     }
@@ -74,7 +84,7 @@ const CreatePost = () => {
           placeholder='The content of your post...'
         ></textarea>
       </label>
-      <button className='btn btn-primary self-center' disabled={loading}>
+      <button type='submit' className='btn btn-primary self-center' disabled={loading}>
         Create Post
       </button>
     </form>

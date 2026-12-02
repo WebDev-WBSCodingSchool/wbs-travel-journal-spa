@@ -1,6 +1,13 @@
 import { Link } from 'react-router';
 
-const PostCard = ({ _id, content, image, title }) => {
+type PostCardProps = {
+  _id: string;
+  content: string;
+  image: string;
+  title: string;
+};
+
+const PostCard = ({ _id, content, image, title }: PostCardProps) => {
   return (
     <div className='card bg-base-100 shadow-xl'>
       <figure className='bg-white h-48'>
@@ -9,11 +16,9 @@ const PostCard = ({ _id, content, image, title }) => {
       <div className='card-body h-56'>
         <h2 className='card-title'>{title}</h2>
         <p className='truncate text-wrap'>{content}</p>
-        <button>
-          <Link to={`/post/${_id}`} className='btn btn-primary mt-4'>
-            Read More
-          </Link>
-        </button>
+        <Link to={`/post/${_id}`} className='btn btn-primary mt-4'>
+          Read More
+        </Link>
       </div>
     </div>
   );
