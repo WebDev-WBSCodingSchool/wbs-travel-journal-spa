@@ -56,49 +56,49 @@ const EditModal = ({ editModalRef, _id, content, image, title, author, setPost }
           <button className='btn btn-sm btn-circle btn-ghost absolute right-2 top-2'>✕</button>
         </form>
         <h3 className='font-bold text-lg'>Edit your post</h3>
-        <form onSubmit={handleSubmit} className='md:w-1/2 mx-auto flex flex-col gap-3'>
+        <form onSubmit={handleSubmit} className='md:w-1/2 mx-auto flex flex-col gap-2'>
           <div className='flex gap-2 justify-between'>
-            <label className='form-control grow'>
-              <div className='label-text'>Title</div>
+            <fieldset className='fieldset grow'>
+              <legend className='fieldset-legend'>Title</legend>
               <input
                 name='newTitle'
                 value={newTitle}
                 onChange={handleChange}
                 placeholder='A title for your post...'
-                className='input input-bordered w-full'
+                className='input w-full'
               />
-            </label>
-            <label className='form-control grow'>
-              <div className='label-text'>Author</div>
+            </fieldset>
+            <fieldset className='fieldset grow'>
+              <legend className='fieldset-legend'>Author</legend>
               <input
                 name='newAuthor'
                 value={newAuthor}
                 onChange={handleChange}
                 placeholder='Your name...'
-                className='input input-bordered w-full'
+                className='input w-full'
               />
-            </label>
+            </fieldset>
           </div>
-          <label className='form-control w-full'>
-            <div className='label-text'>Image URL</div>
+          <fieldset className='fieldset'>
+            <legend className='fieldset-legend'>Image URL</legend>
             <input
               name='newImage'
               value={newImage}
               onChange={handleChange}
               placeholder='The URL of an image for your post...'
-              className='input input-bordered w-full'
+              className='input w-full'
             />
-          </label>
-          <label className='form-control'>
-            <div className='label-text'>Content</div>
+          </fieldset>
+          <fieldset className='fieldset'>
+            <legend className='fieldset-legend'>Content</legend>
             <textarea
               name='newContent'
               value={newContent}
               onChange={handleChange}
-              className='textarea textarea-bordered h-24'
+              className='textarea w-full h-24'
               placeholder='The content of your post...'
             ></textarea>
-          </label>
+          </fieldset>
 
           {!isConfirmed ? (
             <button onClick={() => setIsConfirmed(true)} className='btn btn-primary self-center'>
