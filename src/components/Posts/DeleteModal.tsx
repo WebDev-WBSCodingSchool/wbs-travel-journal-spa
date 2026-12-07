@@ -46,18 +46,16 @@ const DeleteModal = ({ deleteModalRef, _id }: DeleteModalProps) => {
         </form>
         <h3 className='font-bold text-lg'>Are you sure you want to delete? This action is permanent</h3>
         <form onSubmit={handleSubmit} className='flex flex-col items-center mt-2'>
-          <label className='form-control w-full max-w-xs'>
+          <fieldset className='fieldset w-full max-w-xs'>
             <input
               type='text'
               placeholder='Type here'
-              className={`input input-bordered w-full max-w-xs ${isValid ? '' : 'input-error'}`}
+              className={`input w-full max-w-xs ${isValid ? '' : 'input-error'}`}
               value={value}
               onChange={handleChange}
             />
-            <div className='label'>
-              <span className='label-text-alt'>Type DELETE to confirm</span>
-            </div>
-          </label>
+            <p className='label'>Type DELETE to confirm</p>
+          </fieldset>
           <button disabled={!isValid || value === ''} className='btn btn-error self-end'>
             Delete
           </button>

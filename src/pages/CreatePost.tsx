@@ -41,49 +41,49 @@ const CreatePost = () => {
   };
 
   return (
-    <form className='md:w-1/2 mx-auto flex flex-col gap-3' onSubmit={handleSubmit}>
+    <form className='md:w-1/2 mx-auto flex flex-col gap-2' onSubmit={handleSubmit}>
       <div className='flex gap-2 justify-between'>
-        <label className='form-control grow'>
-          <div className='label-text'>Title</div>
+        <fieldset className='fieldset grow'>
+          <legend className='fieldset-legend'>Title</legend>
           <input
             name='title'
             value={title}
             onChange={handleChange}
             placeholder='A title for your post...'
-            className='input input-bordered w-full'
+            className='input w-full'
           />
-        </label>
-        <label className='form-control grow'>
-          <div className='label-text'>Author</div>
+        </fieldset>
+        <fieldset className='fieldset grow'>
+          <legend className='fieldset-legend'>Author</legend>
           <input
             name='author'
             value={author}
             onChange={handleChange}
             placeholder='Your name...'
-            className='input input-bordered w-full'
+            className='input w-full'
           />
-        </label>
+        </fieldset>
       </div>
-      <label className='form-control w-full'>
-        <div className='label-text'>Image URL</div>
+      <fieldset className='fieldset'>
+        <legend className='fieldset-legend'>Image URL</legend>
         <input
           name='image'
           value={image}
           onChange={handleChange}
           placeholder='The URL of an image for your post...'
-          className='input input-bordered w-full'
+          className='input w-full'
         />
-      </label>
-      <label className='form-control'>
-        <div className='label-text'>Content</div>
+      </fieldset>
+      <fieldset className='fieldset'>
+        <legend className='fieldset-legend'>Content</legend>
         <textarea
           name='content'
           value={content}
           onChange={handleChange}
-          className='textarea textarea-bordered h-24'
+          className='textarea w-full h-24'
           placeholder='The content of your post...'
         ></textarea>
-      </label>
+      </fieldset>
       <button type='submit' className='btn btn-primary self-center' disabled={loading}>
         Create Post
       </button>
