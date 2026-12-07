@@ -48,7 +48,7 @@ const Navbar = () => {
             </svg>
           </div>
           <ul
-            tabIndex={0}
+            tabIndex={-1}
             onClick={closeMenu}
             className='menu dropdown-content bg-base-100 rounded-box z-1 mt-3 w-56 p-2 shadow'
           >
